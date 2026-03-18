@@ -1,0 +1,106 @@
+$backgroundColor: rgb(36, 36, 36);
+$cardColor: white;
+$cardtxtBg: black;
+
+body {
+    margin: 0;
+    background-color: $backgroundColor;
+
+}    
+header {
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: row;
+    background-color: rgb(71, 100, 153);
+    justify-content: space-between;
+    color: white;
+    
+    img {
+        width: 60px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+}
+
+section {
+    padding: 1rem;
+    background-color: $backgroundColor;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    gap: 20px;
+    align-items: start;
+
+    .product-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem;
+        border-radius: 20px;
+        background-color: $cardColor;
+        align-items: center;        
+
+        &__img {
+                width: 200px;
+                height: 200px;
+        }
+
+        &__text {
+            display: flex;
+            flex-direction: column;
+            align-self: stretch;
+            text-align: left;
+            
+            
+            h3 {
+                margin: 0;
+                font-weight: 600;
+            }
+
+            p {
+                margin: 0;
+            }
+
+
+            button {
+                margin: 15px 0;
+                width: 120px;
+                margin-top: auto;
+                align-self: center;
+            }
+        }
+
+    }
+}
+
+/*Tablet*/
+@media (max-width: 768px) {
+    header{
+        img {
+            width: 40px;
+        }
+        h1 {
+            font-size: 1.5rem;
+        }
+    }
+    section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/*Mobile*/
+@media (max-width: 480px) {
+    header{
+        img {
+            width: 30px;
+        }
+        h1 {
+            font-size: 1rem;
+        }
+    }
+    section {
+        grid-template-columns: 1fr;
+    }
+}

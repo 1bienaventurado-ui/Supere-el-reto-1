@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles/styles.css">
+    <title>Document</title>
+    
+</head>
+    
+<body>
+    <header>
+        <img src="icons/thumb-up-svgrepo-com.svg" alt="">
+        <h1>TU TIENDA AMIGA</h1>
+        <img src="icons/cart-large-minimalistic-svgrepo-com.svg" alt="">
+    </header>
+    
+    <section>
+        <div class="product-card">
+            <img class="product-card__img" src="img/Lord_Castellan_Ursula_Creed.jpg" alt="Lord_Castellan_Ursula_Creed">
+            <div class="product-card__text">
+                <h3>Lord Castellan Ursula Creed</h3>
+                <p>$48</p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal" data-img="img/Lord_Castellan_Ursula_Creed.jpg" data-title="Lord Castellan Ursula Creed" data-price="$48" data-description="Ursula Creed is the Lord Castellan of Cadia – and though the planet itself may no longer exist, the post and her duty remain firmly intact. She is a forbidding and implacable strategist, the heir to the legendary general who fell with his world, and a living symbol of the enduring indomitability shown by Cadia’s armies. Ursula Creed’s superior generalship, forged over long years, has seen her lead Imperial armies to numerous victories against the enemies that threaten the Imperium.">>Ver mas</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img class="product-card__img" src="img/Cadian_Command_Squad.jpg" alt="Cadian_Command_Squad">
+            <div class="product-card__text">
+                <h3>Cadian Command Squad</h3>
+                <p>$48</p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal" data-img="img/Cadian_Command_Squad.jpg" data-title="Cadian Command Squad" data-price="$48" data-description="Cadia's officer class are exceptional leaders, serving in perhaps the Imperium's most outstanding regiments. Trained to be the very best and surrounded by a cadre of hand-picked guards and aides, these uncompromising veterans expect no less from the troops under their command. Some are as inspiring as the regimental standards carried in their wake, while others are as motivational as the curt orders issued by their vox operators.">>Ver mas</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img class="product-card__img" src="img/Gaunt's_Ghosts.jpg" alt="Gaunt's_Ghosts">
+            <div class="product-card__text">
+                <h3>Gaunt's Ghosts</h3>
+                <p>$82</p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal" data-img="img/Gaunt's_Ghosts.jpg" data-title="Gaunt's Ghosts" data-price="$82" data-description="Gaunt’s Ghosts are stealthy and deadly officers and soldiers who have performed infamous raids and secretive missions and have won many unlikely victories. They are led by Colonel-Commissar Ibram Gaunt – a feared political officer and the regimental commander of the Tanith First and Only.">>Ver mas</button>
+            </div>
+        </div>
+    </section>
+    <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+        
+        <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle">Producto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+            <img id="modalImg" src="" alt="" style="width:100%; margin-bottom:10px;">
+            <p id="modalPrice">Aquí puedes poner información del producto.</p>
+            <p id="modalDescription"></p>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cerrar
+            </button>
+        </div>
+
+        </div>
+    </div>
+    </div>
+
+<script>
+const modal = document.getElementById('productModal');
+
+modal.addEventListener('show.bs.modal', function (event) {
+    const button = event.relatedTarget;
+
+    const img = button.getAttribute('data-img');
+    const title = button.getAttribute('data-title');
+    const price = button.getAttribute('data-price');
+    const description = button.getAttribute('data-description');
+
+    const modalImg = modal.querySelector('#modalImg');
+    const modalTitle = modal.querySelector('#modalTitle');
+    const modalPrice = modal.querySelector('#modalPrice');
+    const modalDescription = modal.querySelector('#modalDescription');
+  
+    modalImg.src = img;
+    modalTitle.textContent = title;
+    modalPrice.textContent = price;
+    modalDescription.textContent = description;
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
